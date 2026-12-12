@@ -18,10 +18,10 @@
 </p>
 
 <p align="center">
-  <a href="assets/overview.mp4"><img src="assets/overview.gif" width="800" alt="An 18-second overview: you approve the design, agents build and check, you merge"></a>
+  <a href="assets/overview.mp4"><img src="assets/overview.gif" width="800" alt="A 27-second overview told as building a house: you approve the drawing, the crew builds and checks, you get the key"></a>
 </p>
 
-<p align="center"><em>The 18-second version. Click it for the full-quality video (no sound).</em></p>
+<p align="center"><em>The 27-second version. Click it for the video with sound.<br>Music: Sascha Ende, <a href="https://ende.app/en">ende.app</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</em></p>
 
 ---
 
