@@ -17,6 +17,12 @@
   <a href="docs/troubleshooting.md">Troubleshooting</a>
 </p>
 
+<p align="center">
+  <a href="assets/overview.mp4"><img src="assets/overview.gif" width="800" alt="An 18-second overview: you approve the design, agents build and check, you merge"></a>
+</p>
+
+<p align="center"><em>The 18-second version. Click it for the full-quality video (no sound).</em></p>
+
 ---
 
 Called **anu** for short: that is the name in the install line and in every command. anu holds the
