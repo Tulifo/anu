@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="128" height="128" alt="anu logo">
+  <img src="assets/logo.svg" width="128" height="128" alt="anu-agent-DLC-framework logo">
 </p>
 
-<h1 align="center">anu</h1>
+<h1 align="center">anu-agent-DLC-framework</h1>
 
 <p align="center">
   A Claude Code plugin that takes an idea to merged code in any app.
@@ -19,7 +19,8 @@
 
 ---
 
-anu holds the process only. Each app keeps its own facts — stack, check commands, local stack and
+Called **anu** for short: that is the name in the install line and in every command. anu holds the
+process only. Each app keeps its own facts — stack, check commands, local stack and
 ports, dev sign-in URL, screen sizes, styles, task prefix, design references — in a `## anu`
 section of its CLAUDE.md. Every anu command reads that section first.
 
