@@ -1,7 +1,7 @@
 {
   "name": "anu",
   "owner": { "name": "Arun Kumar" },
-  "metadata": { "description": "anu: a process plugin that takes an idea to merged code in any app." },
+  "metadata": { "description": "anu-agent-DLC-framework: a process plugin that takes an idea to merged code in any app." },
   "plugins": [
     {
       "name": "anu",

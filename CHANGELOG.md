@@ -2,6 +2,11 @@
 
 The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<version>`.
 
+## Unreleased
+
+- The display name is now anu-agent-DLC-framework. The plugin ID stays `anu`, so the install
+  line, the commands and the `## anu` section do not change.
+
 ## 0.3.0 — 2026-11-19
 
 - **Notes work on any machine.** `state.json` no longer stores the worktree path; the worktree
