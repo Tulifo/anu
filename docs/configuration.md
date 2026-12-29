@@ -89,14 +89,14 @@ offered anu:
 
 ## Agent teams
 
-`/anu:build` needs agent teams, an experimental Claude Code feature, turned on in your own
+The team build needs agent teams, an experimental Claude Code feature, turned on in your own
 `~/.claude/settings.json`:
 
 ```json
 { "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" } }
 ```
 
-Restart Claude Code after changing it. The solo path (`/anu:study` → `/anu:plan` → `/anu:make` →
+Restart Claude Code after changing it. The solo path (`/anu:build <ID> --solo`, or `/anu:study` → `/anu:plan` → `/anu:make` →
 `/anu:submit`) works without it.
 
 ## `.gitignore`

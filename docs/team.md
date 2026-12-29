@@ -131,16 +131,20 @@ On every task, in the diff and the code it calls into:
 - **Scope** — nothing out of scope wired up.
 - **Dependencies** — why each new package is needed, its licence, where it runs.
 
+It tries the riskiest of these live, with `curl` against the local stack already running. It writes
+no files and never starts a second copy.
+
 Findings are rated **blocker** (fix before landing), **should fix** (land with a follow-up) or
 **note**, each with file:line and the smallest fix. A clean review says "No findings" and what
 was checked.
 
 ## The reviewers on the solo path
 
-When you build alone (`/anu:make`), `/anu:submit` runs `anu:qa-engineer` and
+When you build alone (`/anu:build <ID> --solo`, or `/anu:make`), `/anu:submit` runs `anu:qa-engineer` and
 `anu:security-engineer` as plain read-only subagents, at the same time. They get the same brief a
 teammate would and put everything in their final report instead of messaging a dev. Fails and
-blockers are fixed and sent back to the same agent for a re-check before the PR opens.
+blockers are fixed, and anything changed after a report goes back to the same agent for a re-check
+before the PR opens.
 
 ## The rules the lead keeps
 

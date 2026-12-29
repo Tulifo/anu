@@ -39,6 +39,8 @@ ALLOWED = [
     "grep -rn 'rm -rf' scripts",
     "sed -n 1,20p src/app.ts",
     "ls -la && cat package.json",
+    "C=$(curl -si 'http://localhost:3000/dev/login?as=admin' | sed -n 's/^[Ss]et-[Cc]ookie: \\([^;]*\\).*/\\1/p'); "
+    "curl -s -o /dev/null -w '%{http_code}' -b \"$C\" -d role=owner http://localhost:3000/invites",
 ]
 
 

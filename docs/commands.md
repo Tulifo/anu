@@ -15,7 +15,7 @@ remote: `Base branch` in `## anu`, or `main` when the key is absent.
 | [`/anu:sketch`](#anusketch) | draw the screens as HTML | each sketch |
 | [`/anu:screen-check`](#anuscreen-check) | check a screen is easy and safe to use | no |
 | [`/anu:tasks`](#anutasks) | split a feature into numbered tasks | task list |
-| [`/anu:build <ID>`](#anubuild) | one task → PR, with the agent team | at the start, if QA cannot work |
+| [`/anu:build <ID>`](#anubuild) | one task → PR, with the agent team or `--solo` | at the start, if QA cannot work |
 | [`/anu:study <ID>`](#anustudy) | read the task and the code first | unmerged blocker or design PR |
 | [`/anu:plan <ID>`](#anuplan) | list the changes and the slices | no |
 | [`/anu:make <ID>`](#anumake) | write the code alone | at the start, if the app cannot be checked |
@@ -75,7 +75,8 @@ With no idea given, it shows `## Coming` from `docs/todo.md` and asks what to de
 vague feedback twice on the same thing ("not right"), it asks what is wrong — broken, looks off,
 or the wrong direction — before a third try.
 
-**Next** merge the PR, then `claude --agent anu:tech-lead` and `/anu:build <first ID>`.
+**Next** merge the PR, then `claude --agent anu:tech-lead` and `/anu:build <first ID>`, or
+`/anu:build <first ID> --solo` in any session.
 
 ---
 
@@ -214,6 +215,17 @@ the fix; the last two it will go on without if you say so.
 5. Land it with `/anu:submit`, adding `## Slices` (who built what) to the PR.
 6. Shut the team down, stop the local stack if it started it, and report.
 
+**Normal build**
+
+```
+/anu:build CS-14 --solo
+```
+
+Runs in any session, without the tech lead or agent teams. That one session runs `/anu:study`,
+`/anu:plan` (one slice), `/anu:make` and `/anu:submit` in turn, carrying on from the task's stage.
+QA and security still check the work as read-only subagents. It checks the browser tool and dev
+sign-in first, as the team build does.
+
 **Stops** none between the start and the PR. See [The build team](team.md) for how the team works.
 
 ---
@@ -294,11 +306,12 @@ Check, push and open the PR. The last step of both the team and the solo path.
 **Steps**
 
 1. Run every command in `Checks:`. All must pass.
-2. **Independent check.** Whoever wrote the code does not sign it off. After `/anu:build`, the
-   team's QA and security reports are used. Alone, it starts the local stack and runs two
+2. **Independent check.** Whoever wrote the code does not sign it off. After a team
+   `/anu:build`, the team's QA and security reports are used. Alone, it starts the local stack and runs two
    read-only agents at the same time: `anu:qa-engineer` walks every acceptance line in the
-   running app, and `anu:security-engineer` reviews the diff. Every QA fail and security blocker
-   is fixed and re-checked. A "should fix" finding may land, listed under `## Follow-ups`.
+   running app, and `anu:security-engineer` reviews the diff and probes the running
+   app. Every QA fail and security blocker is fixed, and anything changed after a report is
+   re-checked. A "should fix" finding may land, listed under `## Follow-ups`.
 3. Commit the task's files by name, under your git identity.
 4. `git fetch origin`, `git rebase origin/<base>`, checks again if new commits came in, push.
 5. Open the PR with `--body-file`: What, Task, Acceptance (checked by QA), Security, Checks,
@@ -336,7 +349,7 @@ Continue a task, or a feature's design, where the last session stopped.
 |---|---|
 | `null` | `/anu:study`, then onward |
 | `studied` | `/anu:plan`, then onward |
-| `planned` | `/anu:make`, or `/anu:build` for the team |
+| `planned` | `/anu:build <ID> --solo`, or `/anu:build <ID>` for the team |
 | `made` | `/anu:submit` |
 | `submitted` | each PR's state and review comments; fixes what reviewers asked and replies |
 | `merged` | done; offers to remove the worktree, only on your yes |

@@ -2,8 +2,14 @@
 
 The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<version>`.
 
-## Unreleased
+## 0.4.0 — 2026-12-29
 
+- **Normal build.** `/anu:build <ID> --solo` takes a task to a PR in one normal session, with no
+  tech lead session and no agent teams. QA and security still check it before the PR.
+- **Live security checks.** The security agent now probes the running local stack without writing
+  files. Before, the read-only hook could block its probes and leave it only the diff to read.
+- **Late fixes are re-checked.** Anything changed after a QA or security report goes back to that
+  agent, not only fixes for fails and blockers.
 - The display name is now anu-agent-DLC-framework. The plugin ID stays `anu`, so the install
   line, the commands and the `## anu` section do not change.
 
