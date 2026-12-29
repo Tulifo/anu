@@ -11,7 +11,7 @@ does, and what you get back.
 - **python3**, for the sketch preview server (standard library only).
 - **A browser tool** in Claude Code — the Playwright MCP, or a built-in browser — so sketches and
   built screens can be checked at every screen size. QA needs it.
-- **Agent teams** turned on, for `/anu:build` (see below). The solo path works without it.
+- **Agent teams** turned on, for the team build (see below). `/anu:build <ID> --solo` works without it.
 
 ## 1. Install anu
 
@@ -135,7 +135,14 @@ It sees the PR is merged, sets the stage to `merged`, and offers to remove the w
 
 ## 5. Or build it alone
 
-Without the team, run the four steps yourself, in any session:
+Without the team, run a normal build in any session:
+
+```
+/anu:build CS-14 --solo
+```
+
+It goes from the task to the PR without stopping, like the team build. To look at the work
+between steps, run the four steps yourself instead:
 
 ```
 /anu:study CS-14
@@ -154,6 +161,7 @@ it opens the PR, so the code is never signed off by whoever wrote it.
 |---|---|
 | Design a feature | `/anu:idea "<idea>"` |
 | Build the next task | `claude --agent anu:tech-lead`, then `/anu:build <ID>` |
+| Build it without the team | `/anu:build <ID> --solo` |
 | Pick up a task a session left | `/anu:resume <ID>` |
 | Pick up a design, or answer its PR review | `/anu:resume <feature>` |
 | Record a bug that must not come back | `/anu:lessons` |

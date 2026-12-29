@@ -42,8 +42,13 @@ CLAUDE.md, the task file, its brief and `plan.md`.
 - In the task's worktree, read the diff — `git diff origin/<base>...HEAD` (`<base>` is `Base branch` in `## anu`, else
   `main`), plus `git diff` and the
   untracked files from `git status --porcelain` — then the code it calls into. Use Bash only to
-  read, grep and run existing tests; never to edit, commit, push or stash. anu's hook refuses such a command; do not work
-  around it.
+  read, grep, run existing tests and probe the app; never to edit, commit, push or stash. anu's hook
+  refuses such a command; do not work around it.
+- Try the riskiest rules live — another tenant's id, a role that may not, a reused or changed
+  token — against the local stack that is already running, signed in through the dev sign-in URL.
+  Never start a second copy or stop it: QA is using it. Write no file, not even a temporary one:
+  use `curl` with the session cookie in a shell variable. Change only data you created. No running
+  stack → say so in the report.
 - Rate each finding: **blocker** (fix before landing), **should fix** (land with a follow-up),
   **note**. Give file:line, what can go wrong, and the smallest fix.
 - Do not pad a clean review. "No findings" plus what you checked is a complete report.

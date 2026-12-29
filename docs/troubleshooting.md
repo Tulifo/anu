@@ -17,8 +17,7 @@ its PR. If setup's PR is open but not merged, work from a branch that has it, or
 claude --agent anu:tech-lead
 ```
 
-To build in a normal session instead, use the solo path: `/anu:study`, `/anu:plan`,
-`/anu:make`, `/anu:submit`.
+To build in a normal session instead, run `/anu:build <ID> --solo`.
 
 ### "Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to `1` …"
 

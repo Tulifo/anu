@@ -43,7 +43,7 @@ claude plugin marketplace add Tulifo/anu
 claude plugin install anu@anu
 ```
 
-The build team needs agent teams turned on. In `~/.claude/settings.json`:
+The build team needs agent teams turned on (a normal build with `--solo` does not). In `~/.claude/settings.json`:
 
 ```json
 { "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" } }
@@ -77,8 +77,15 @@ claude --agent anu:tech-lead
 /anu:build CS-14
 ```
 
-To build alone instead: `/anu:study` → `/anu:plan` → `/anu:make` → `/anu:submit`. The read-only
-QA and security agents still check the work before the PR opens.
+**Or a normal build**, in any session, with no team and no agent-teams setting:
+
+```
+/anu:build CS-14 --solo
+```
+
+One session studies, plans and writes the code. The read-only QA and security agents still check
+the work before the PR opens. To go step by step: `/anu:study` → `/anu:plan` → `/anu:make` →
+`/anu:submit`.
 
 The full walk-through is in [Getting started](docs/getting-started.md).
 
@@ -88,6 +95,7 @@ The full walk-through is in [Getting started](docs/getting-started.md).
 |---|---|
 | `/anu:idea "<idea>"` | idea → brief → sketches → tasks, stopping for your OK at each step |
 | `/anu:build CS-14` | one task → finished code, ready for your review (the agent team) |
+| `/anu:build CS-14 --solo` | the same in one normal session, no team |
 | `/anu:brief` | write the feature description |
 | `/anu:sketch` | draw the screens as HTML and open them in your browser |
 | `/anu:screen-check` | check a screen is easy and safe to use |

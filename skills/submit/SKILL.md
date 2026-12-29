@@ -23,23 +23,24 @@ output, fix it, run it again.
 
 ## 2. Independent check — QA and security
 
-Whoever wrote the code does not sign it off. Inside /anu:build the team's `qa` and `security`
+Whoever wrote the code does not sign it off. In a team /anu:build, `qa` and `security`
 have done this already: use their reports, and send only what changed after them back for a
 re-check.
 
-Otherwise start the local stack from `## anu` (reuse a running one) and run two read-only
+Otherwise (`--solo` too) start the local stack from `## anu` (reuse a running one) and run two read-only
 subagents at the same time:
 - `anu:qa-engineer`: walk every acceptance line in the running app — dev sign-in, every screen
   size, light and dark — compare with the sketch screenshots in `docs/work-notes/<ID>/shots/`,
   and report pass or fail per line.
-- `anu:security-engineer`: review the task's diff in the worktree.
+- `anu:security-engineer`: review the task's diff in the worktree and probe the running stack.
+  Never tell it to start its own copy or to write files: anu's hook refuses writes.
 
 Each prompt carries the task ID, the worktree path, the paths of the task file, `study.md` and
 `plan.md`, and the `## anu` facts it needs: local stack URL, dev sign-in URL and users, screen
 sizes, themes, checks.
 
 Fix every QA fail and every security blocker, run the checks again, and send the same agent back
-to re-check what you fixed. A "should fix" finding may land; list it under `## Follow-ups` in the
+to re-check. That goes for anything you change after a report, even a fix for a note. A "should fix" finding may land; list it under `## Follow-ups` in the
 PR. A line that cannot be checked locally (a real mail provider, real payments) is "not checked
 locally — <why>", never a pass.
 

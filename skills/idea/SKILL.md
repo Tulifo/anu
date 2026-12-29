@@ -55,4 +55,5 @@ opens the PR with the brief, the sketches and the tasks.
 ## Finish
 
 Report the PR link, each task ID with one line, and what comes next: once the PR is merged,
-start `claude --agent anu:tech-lead` and run `/anu:build <first task ID>`.
+start `claude --agent anu:tech-lead` and run `/anu:build <first task ID>`,
+or run `/anu:build <first task ID> --solo` in any session.

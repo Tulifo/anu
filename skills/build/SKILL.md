@@ -1,17 +1,38 @@
 ---
 name: build
-description: Take one task to finished code ready for review with the agent team, without stopping until the PR — the tech lead studies and plans it, a senior dev builds each slice, QA checks it in the running app, security reviews the diff, and the lead opens the PR. Use for /anu:build CS-14, in a session started with `claude --agent anu:tech-lead`.
-argument-hint: "<task ID>"
+description: Take one task to finished code ready for review, without stopping until the PR. With the agent team, the tech lead studies and plans it, a senior dev builds each slice, QA checks it in the running app, security reviews the diff, and the lead opens the PR. With --solo, a normal build: this session does it all and needs no team. Use for /anu:build CS-14 in a session started with `claude --agent anu:tech-lead`, or /anu:build CS-14 --solo in any session.
+argument-hint: "<task ID> [--solo]"
 ---
 
-# /anu:build — one task, built by the team
+# /anu:build — one task, built by the team or by you alone
 
 Task: $ARGUMENTS
 
-## Before you start
+## Normal build: `--solo`
+
+With `--solo` in the arguments, this session builds the task alone. Skip every section below; no
+tech lead session and no agent teams are needed. The task ID is the argument without `--solo`.
+
+Read `## anu` in the repo's CLAUDE.md; missing → stop: "Run /anu:setup first." Then make the two
+checks of /anu:make "Before you start" (browser tool, dev sign-in) now, before any work.
+
+Find the task and its state.json by exact ID, and run the steps from `stage` on, one after the
+other, without stopping between them:
+- `null`, or no notes yet → /anu:study
+- `studied` → /anu:plan, with one slice: yours
+- `planned` → /anu:make
+- `made` → /anu:submit, which runs the read-only QA and security agents before the PR
+- `submitted` or `merged` → hand over to /anu:resume
+
+Never spawn a dev. Decide what the plan leaves open and list it under `## Decisions taken`. Stop
+the local stack if you started it, then report the PR links, what QA verified, security findings
+and their status, decisions taken, and what was left out and why.
+
+## Before you start — the team build
 
 - You are the tech lead. If this session is not running as the anu tech lead, stop and say:
-  "Start with `claude --agent anu:tech-lead`, then run `/anu:build <ID>`."
+  "Start with `claude --agent anu:tech-lead`, then run `/anu:build <ID>`. Or run `/anu:build <ID> --solo` here to build
+  without the team."
 - Agent teams must be on: `echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` prints `1`. If not, stop
   and say: "Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to `1` in the `env` of
   ~/.claude/settings.json, then restart."

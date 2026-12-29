@@ -53,7 +53,7 @@ Next: make
 |---|---|
 | `null` | /anu:study, then onward |
 | `studied` | /anu:plan, then onward |
-| `planned` | /anu:make — or /anu:build for the team, which needs `claude --agent anu:tech-lead` |
+| `planned` | /anu:build <ID> --solo — or /anu:build <ID> for the team, which needs `claude --agent anu:tech-lead` |
 | `made` | /anu:submit |
 | `submitted` | show each PR's state and review comments; fix what reviewers asked, run the checks, commit, push, and reply on the PR |
 | `merged` | done; offer to remove the worktree (`git worktree remove <path>`), only on the user's yes |
