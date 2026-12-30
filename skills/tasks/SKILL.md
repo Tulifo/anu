@@ -20,6 +20,9 @@ Each task is a vertical slice: the data, the server and the screen for one behav
 test in the running app, 1–3 days of work.
 - Never a backend-only, frontend-only or data-only task. A change with no screen of its own goes
   in the first task whose screen uses it.
+- As few tasks as fit that size: each one costs its own study, plan, reviews and PR. Under a day's
+  work? Merge it into the task on the same screen or the same data. Say why any size S task stands
+  alone.
 - Too big? Cut by behaviour ("invite by email", "resend an invite"), still top to bottom, never
   by layer.
 - Order: a screen that sets something up comes before the screens that use it (settings before

@@ -110,8 +110,9 @@ It uses your own account: about $10 and 8 minutes for 3 runs per case. While you
 | `review-clean-change` | the security review raises no false blocker on a correct change |
 | `make-retry-key` | `/anu:make` writes safe code, and tests, for risks the task does not spell out |
 | `tasks-vertical` | `/anu:tasks` lists tasks a user can try, and waits for an OK before writing them |
+| `idea-asks` | `/anu:idea` asks about the gaps people would notice, in one message, before it writes anything |
 
-- **Read the scores as a before and after of anu.** With anu 0.5.0 every case scores 1.0. A lower score after a
+- **Read the scores as a before and after of anu.** With anu 0.5.0 the first four cases score 1.0. A lower score after a
   change means the change lost something.
 - **Never quote them as proof that anu beats something.** The cases are few and small, and the checks
   come from anu's own rules.

@@ -24,16 +24,31 @@ Work in the feature's `design/<feature>` worktree (see /anu:idea step 1), never 
 
 If the idea spans unrelated parts of the app, say so and ask which part to brief first.
 
-## 2. Ask, one question at a time
+## 2. Find the gaps
 
-Only what you cannot find out: the problem and who has it, who uses the feature and how often,
-what done looks like, limits (security, data, speed, existing data), what is out. Skip what is
-already clear.
+Go through this list. A line the user, the code or an earlier brief does not answer in so many
+words is a gap, however clear the rest of the idea is:
+- The problem, who has it, who uses the feature and how often, and what done looks like.
+- Each thing people keep: its fields, which are required, what may not repeat, who owns it.
+- Each step or status: its exact name as people will read it, and which moves are allowed.
+- Where people see all of each thing, add one, change one and delete one, and what a delete takes
+  with it.
+- Who may see and change what.
+- Limits (security, data, speed, existing data), and what is out.
 
-## 3. Choose the approach — stop
+A described step ("we talk, then send a quote") has no name yet: ask for the name. A field the
+user only mentions is not required until they say so.
 
-Give 2–3 approaches, your pick first, each in 3–4 sentences with what it costs and what it rules
-out. Wait for the user's choice.
+## 3. Ask, and choose the approach — one stop
+
+In one message:
+- **Questions:** every gap that changes what people see or can do, numbered, each with your
+  suggested answer, so that "yes to all" is a full reply. Never fill such a gap silently or list
+  it as a decision instead. A gap people would not notice is yours to decide.
+- **Approach:** 2–3 approaches, your pick first, each in 2–3 sentences with what it costs and
+  what it rules out.
+
+Wait for the answers. Ask again only if an answer opens a new gap.
 
 ## 4. Write the brief
 
@@ -77,8 +92,8 @@ A screen lists what people do there, not what the system can do: a field or endp
 does not earn a control, and a rare task never sits on the main view. If you do not know how
 often a task happens, ask.
 
-Before showing it: no TBDs, nothing that clashes with endpoints or tables the code already has,
-and every screen task traces to a "Who does what" line.
+Before showing it: no TBDs, the user's own words for names and steps, nothing that clashes with
+endpoints or tables the code already has, and every screen task traces to a "Who does what" line.
 
 ## 5. OK the brief — stop
 

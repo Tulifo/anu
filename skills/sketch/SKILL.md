@@ -34,6 +34,8 @@ One file per screen: `docs/sketches/YYYY-MM-DD-<feature>/screen-NN-<name>.html`.
   when a browser can read it as is; otherwise copy its variable blocks into `tokens.css` in the
   sketch folder, with the source path and date at the top. No raw colours and no new spacing,
   radius or colour. If a screen needs something the styles lack, stop and say what is missing.
+  An app with no styles yet is not a stop: write a small starting `tokens.css` (light and dark) in
+  the sketch folder, and get it OKed together with the main screen.
 - **Components:** shaped like the app's real components. Name the real component in an HTML
   comment where it is not obvious (`<!-- real: Dialog from src/components/ui -->`).
 - **Icons:** the real SVG path data, copied from the installed icon package in `## anu`, never
@@ -53,9 +55,18 @@ needs its own layout, draw `screen-NN-<name>-narrow.html` and describe it in `sc
 
 ## 4. Screen check
 
-Run /anu:screen-check on each screen and fix every problem before the user sees it.
+Run /anu:screen-check on each screen, with the Skill tool, and fix every problem before the user
+sees it. Going through it from memory does not count.
 
-## 5. Show it — stop for each sketch
+## 5. Show them — two stops
+
+1. **The main screen**, the one used most. Do steps 2 to 4 for it alone, show it and wait: its OK
+   settles the look. Draw no other screen before that OK. With one or two screens in all, show them
+   together and skip the second stop.
+2. **All the other screens together.** Then do steps 2 to 4 for the rest, and show them in one
+   message. Number them, so the user can answer "all fine" or "3: …".
+
+After changes, show only the screens that changed.
 
 Start the live-reload server once, in the background, from the worktree root:
 
@@ -68,8 +79,8 @@ it is already running. Open each screen with `open <url>docs/sketches/<folder>/<
 (`xdg-open` on Linux). Pages reload themselves when a file changes: edit and save, never ask the
 user to refresh.
 
-Show the screen's tasks and the screen-check result in a few lines, and ask for an OK. One sketch
-at a time.
+For each screen give its top tasks, the screen-check result (what it found and what you fixed) and
+anything the user should decide, in a few lines. Then ask for an OK.
 
 ## 6. Save
 

@@ -75,13 +75,12 @@ Review and merge that PR. Every other command reads `## anu` from it.
 /anu:idea "members can invite others by email"
 ```
 
-anu runs three steps on one branch, `design/<feature>`, and stops for your OK four kinds of
-times:
+anu runs three steps on one branch, `design/<feature>`, and stops for you five times:
 
 | Step | Stops for |
 |---|---|
-| Brief | choosing an approach (2–3 options, its pick first), then the brief itself |
-| Sketches | each screen, shown in your browser with live reload |
+| Brief | its questions, each with a suggested answer, and the approach (2–3 options, its pick first); then the brief itself |
+| Sketches | the main screen, then all the others together, in your browser with live reload |
 | Tasks | the task list (titles, sizes, blockers, acceptance lines) |
 
 At the end it opens one PR holding the brief, the sketches and the task files, and tells you the

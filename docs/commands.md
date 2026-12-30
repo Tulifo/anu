@@ -10,9 +10,9 @@ remote: `Base branch` in `## anu`, or `main` when the key is absent.
 | Command | Use it to | Stops for you |
 |---|---|---|
 | [`/anu:setup`](#anusetup) | prepare an app repo, once | only what it cannot find in the repo |
-| [`/anu:idea "<idea>"`](#anuidea) | idea → brief → sketches → tasks, one PR | approach, brief, each sketch, task list |
+| [`/anu:idea "<idea>"`](#anuidea) | idea → brief → sketches → tasks, one PR | questions and approach, brief, main sketch, other sketches, task list |
 | [`/anu:brief`](#anubrief) | write the feature description | approach, brief |
-| [`/anu:sketch`](#anusketch) | draw the screens as HTML | each sketch |
+| [`/anu:sketch`](#anusketch) | draw the screens as HTML | the main sketch, then the others together |
 | [`/anu:screen-check`](#anuscreen-check) | check a screen is easy and safe to use | no |
 | [`/anu:tasks`](#anutasks) | split a feature into numbered tasks | task list |
 | [`/anu:build <ID>`](#anubuild) | one task → PR, with the agent team or `--solo` | at the start, if QA cannot work |
@@ -71,8 +71,8 @@ With no idea given, it shows `## Coming` from `docs/todo.md` and asks what to de
 3. Run `/anu:sketch` for every screen the brief lists (skipped if the feature has no screen).
 4. Run `/anu:tasks`, which opens the PR.
 
-**Stops** exactly four kinds: the approach, the brief, each sketch, the task list. If you give
-vague feedback twice on the same thing ("not right"), it asks what is wrong — broken, looks off,
+**Stops** exactly five: its questions with the approach, the brief, the main sketch, the other
+sketches together, the task list. If you give vague feedback twice on the same thing ("not right"), it asks what is wrong — broken, looks off,
 or the wrong direction — before a third try.
 
 **Next** merge the PR, then `claude --agent anu:tech-lead` and `/anu:build <first ID>`, or
@@ -89,9 +89,10 @@ Write the feature description. Usually run by `/anu:idea`.
 1. Read before asking: earlier briefs and tasks, the code (anything close to the idea), and
    `LESSONS.md` for the area. Tell you what already exists — extending it usually beats a
    second way of doing the same thing.
-2. Ask, one question at a time, only what it cannot find: the problem and who has it, how often,
-   what done looks like, limits, what is out.
-3. **Stop:** give 2–3 approaches, its pick first, each with what it costs and what it rules out.
+2. Find the gaps: required fields, exact names of steps, where people see, add, change and delete
+   each thing, who may do what, limits, what is out.
+3. **Stop:** ask about every gap people would notice, in one numbered message with a suggested
+   answer each, together with 2–3 approaches, its pick first. "Yes to all" is a full reply.
 4. Write the brief: what and why, done means, who does what, screens (tasks most frequent first),
    data and server, access, out, open questions, decisions taken.
 5. **Stop:** show the brief and apply changes until you OK it. `Status: agreed`.
@@ -123,8 +124,9 @@ show it in your browser with live reload.
 4. Check every screen size in `## anu`, light and dark. If a size needs its own layout, draw a
    `-narrow.html` version.
 5. Run `/anu:screen-check` and fix every problem before you see it.
-6. **Stop, one sketch at a time:** start the preview server once and open the screen in your
-   browser. Edits reload the page by themselves.
+6. **Stop twice:** the main screen first, before any other is drawn, then all the others together. It
+   starts the preview server once and opens the screens in your browser. Edits reload the page by
+   themselves.
 
 The preview server is `skills/sketch/serve.py`, standard library only. It binds `127.0.0.1`
 (never your network), starts at port 8765 and moves to the next free port if that one is busy,
@@ -174,7 +176,7 @@ Split a feature into numbered tasks and open the design PR.
 **Steps**
 
 1. Draft vertical slices: data, server and screen for one behaviour a user can test, 1–3 days
-   each. A screen that sets something up comes before the screens that use it.
+   each, and as few tasks as fit that size. A screen that sets something up comes before the screens that use it.
 2. **Stop:** show the numbered list — title, size, blocked by, acceptance lines.
 3. Reserve the IDs: rebase onto `origin/<base>`, read `Next:` in `docs/todo.md`, move it on, add
    the tasks to `## Coming`, and commit that alone ("Reserve CS-14–CS-16").

@@ -36,5 +36,5 @@ flowchart TD
     Design --> Build
 ```
 
-You approve the design (approach, brief, each sketch, task list) and you merge the PRs. Between
+You approve the design (questions and approach, brief, sketches, task list) and you merge the PRs. Between
 those, anu decides and writes down every call it made under "Decisions taken".

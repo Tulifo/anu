@@ -38,7 +38,7 @@ anu stops for you in two places only:
 
 | Where | Stops |
 |---|---|
-| **Design** (`/anu:idea`) | the approach, the brief, each sketch, the task list |
+| **Design** (`/anu:idea`) | its questions with the approach, the brief, the main sketch, the other sketches together, the task list |
 | **Merge** | every PR. anu never merges and never turns on auto-merge |
 
 From `/anu:build` (or `/anu:study`) to the PR there is no stop. A gap the plan does not cover is
@@ -160,7 +160,7 @@ as not done: anu names the blocker and its state, and goes on only if you say so
 ## Tasks are vertical slices
 
 Each task is one behaviour a user can test in the running app — its data, its server code and
-its screen — sized at 1–3 days. There is never a backend-only, frontend-only or data-only task.
+its screen — sized at 1–3 days, and as few as fit that size. There is never a backend-only, frontend-only or data-only task.
 A task too big is cut by behaviour ("invite by email", "resend an invite"), still top to bottom.
 
 ## What anu writes in an app repo
