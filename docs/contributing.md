@@ -15,6 +15,7 @@ assets/logo.svg        the logo, source of the icon
 docs/                  this documentation
 scripts/check.py       the checks every pull request must pass
 tests/                 tests for the hook and the preview server
+evals/                 cases that show whether anu's instructions make Claude work better
 .github/               the check workflow and the feedback issue template
 CHANGELOG.md           one entry per version
 LICENSE                MIT
@@ -89,6 +90,35 @@ python3 -m unittest discover -s tests
 `check.py` checks the manifests agree and the version has a changelog entry, every skill and
 agent is named after its file, is short and has a section in the docs, and every relative link
 and anchor resolves. The tests cover the read-only hook and the preview server.
+
+## Check that the instructions help
+
+`tests/` covers the scripts. `evals/` covers the instructions: each case gives Claude the same prompt
+with and without anu and scores both. Run it when you change a skill or an agent that a case uses,
+and before a release:
+
+```bash
+claude plugin eval . --scaffold --trust-plugin --no-publish --model claude-opus-5-6 --judge-model claude-sonnet-5-6 --allow-tools Bash Edit Write -j 4 --max-cost-usd 12
+```
+
+It uses your own account: about $10 and 8 minutes for 3 runs per case. While you work on one case, add
+`--case <name> --runs 1`.
+
+| Case | What it checks |
+|---|---|
+| `review-planted-bugs` | the security review finds three planted bugs |
+| `review-clean-change` | the security review raises no false blocker on a correct change |
+| `make-retry-key` | `/anu:make` writes safe code, and tests, for risks the task does not spell out |
+| `tasks-vertical` | `/anu:tasks` lists tasks a user can try, and waits for an OK before writing them |
+
+- **Read the scores as a before and after of anu.** With anu 0.5.0 every case scores 1.0. A lower score after a
+  change means the change lost something.
+- **Never quote them as proof that anu beats something.** The cases are few and small, and the checks
+  come from anu's own rules.
+- **Not covered:** a full build, the team build, `/anu:sketch` and anything with a browser or a pull request.
+- **A new case** is a folder with `prompt.md`, `case.yaml`, `scaffold.sh` (its starting repo, built on
+  `evals/app.sh`) and `graders/`. Word the prompt as a user would, without naming anu, so that Claude
+  without anu can do it too. Check a result, not a wording.
 
 One check stays by hand: no app or product facts crept in. Grep the diff for ports, product
 names and stack names.
