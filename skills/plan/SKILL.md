@@ -79,6 +79,7 @@ PR. Anything the plan had to decide goes under `## Decisions taken`, which the P
 
 ## 3. Finish
 
-Set `stage: "planned"` and `updated`. `git add docs/work-notes/<ID>/` and commit "<ID>: plan".
+Set `stage: "planned"` and `updated`. `git add docs/work-notes/<ID>/` and commit "<ID>: plan"
+(user's own git identity, no AI co-author trailer).
 Next: /anu:make <ID> or /anu:build <ID> --solo to build alone, or /anu:build <ID> with the team (inside /anu:build it runs
 on its own).

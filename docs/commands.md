@@ -132,8 +132,8 @@ The preview server is `skills/sketch/serve.py`, standard library only. It binds 
 (never your network), starts at port 8765 and moves to the next free port if that one is busy,
 and injects a small script that reloads the page when a file under `docs/sketches/` changes.
 
-**Writes** `docs/sketches/YYYY-MM-DD-<feature>/` (`screens.md`, one HTML file per screen, and
-`tokens.css` when the styles file cannot be linked), committed as "Sketches: <feature>".
+**Writes** `docs/sketches/YYYY-MM-DD-<feature>/` (`screens.md`, one HTML file per screen, `shots/` with
+a screenshot of each at every size, and `tokens.css` when the styles file cannot be linked), committed as "Sketches: <feature>".
 
 **Rule** a sketch counts only as a file under `docs/sketches/`. A link to a design tool, a canvas
 or a chat artifact is not a sketch.
@@ -247,12 +247,12 @@ Read a task and the code it touches before changing anything.
 4. Make or reuse a worktree on `task/<ID>-<slug>` and write `state.json` (no path in it: the
    worktree is found by its branch).
 5. Read CLAUDE.md, the `LESSONS.md` entries for the files it may touch, the task, its brief and
-   sketches (screenshotting each sketch at every screen size into `shots/`), every file it will
+   sketches (with the screenshots `/anu:sketch` saved; a missing or old one is taken again), every file it will
    touch, and one example of each pattern it needs.
 6. Write `study.md`: what the task builds, files to touch, patterns to follow (with file:line),
    lessons that apply, risks, decisions taken.
 
-**Writes** `docs/work-notes/<ID>/state.json`, `study.md`, `shots/sketch-*.png`. Stage `studied`.
+**Writes** `docs/work-notes/<ID>/state.json`, `study.md`. Stage `studied`.
 
 ---
 
@@ -293,7 +293,8 @@ sign-in URL. If one is missing it stops, says how to get it, and goes on only if
    loading, empty and error states.
 2. Run every command in `Checks:` and fix failures.
 3. Look at each changed screen in the running app through the dev sign-in URL, at every screen
-   size, light and dark, against the sketch screenshots. Save `built-*.png` screenshots.
+   size in light and one size in dark, against the sketch screenshots. The reviewer in `/anu:submit`
+   covers every size in both themes. Save `built-*.png` screenshots.
 
 A gap the plan does not cover is decided and written under `## Decisions taken`. `/anu:make`
 does not commit; `/anu:submit` does.
@@ -313,8 +314,8 @@ Check, push and open the PR. The last step of both the team and the solo path.
    `/anu:build`, the team's QA and security reports are used. Alone, it starts the local stack and runs two
    read-only agents at the same time: `anu:qa-engineer` walks every acceptance line in the
    running app, and `anu:security-engineer` reviews the diff and probes the running
-   app. When no screen changed, `anu:security-engineer` does both jobs alone. Every failed line and
-   security blocker is fixed, and anything changed after a report is re-checked. A "should fix" finding may land, listed under `## Follow-ups`.
+   app. When no screen changed, `anu:security-engineer` does both jobs alone. It waits for both reports, then fixes every failed line and
+   security blocker in one go, and anything changed after a report is re-checked. A "should fix" finding may land, listed under `## Follow-ups`.
 3. Commit the task's files by name, under your git identity.
 4. `git fetch origin`, `git rebase origin/<base>`, checks again if new commits came in, push.
 5. Open the PR with `--body-file`: What, Task, Acceptance, Security, Checks,

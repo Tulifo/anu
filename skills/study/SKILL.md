@@ -62,9 +62,11 @@ work on any machine. `stage` is the last finished stage: `null` â†’ `studied` â†
 
 - CLAUDE.md, and AGENTS.md or CONTRIBUTING.md if present.
 - `LESSONS.md`: every entry for a file the task may touch.
-- The task, its brief, `screens.md` and its sketch files. Open each sketch at every screen size in
-  `## anu` and save screenshots as `docs/work-notes/<ID>/shots/sketch-<screen>-<size>.png`; the
-  build is compared against them.
+- The task, its brief, `screens.md` and its sketch files. Open each of the
+  task's screens in the sketch folder's `shots/` with Read, at every size: reading the HTML does
+  not show the layout. The build is compared against them. Only
+  if one is missing or older than its sketch, take it now, at every size in `## anu`, and save it
+  there.
 - Every file the task will touch, and one existing example of each pattern it needs (an endpoint,
   a screen, a test).
 - If the task says a layer needs no change, check that against the sketch: does the server
@@ -101,4 +103,4 @@ are an unmerged blocker (step 3) and a task whose design PR is not merged (step 
 ## 7. Finish
 
 Set `stage: "studied"` and `updated` in state.json. `git add docs/work-notes/<ID>/` and commit
-"<ID>: study" on the task branch. Next: /anu:plan <ID> (inside /anu:build it runs on its own).
+"<ID>: study" on the task branch (user's own git identity, no AI co-author trailer). Next: /anu:plan <ID> (inside /anu:build it runs on its own).
