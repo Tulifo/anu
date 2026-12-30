@@ -2,7 +2,7 @@
 
 The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<version>`.
 
-## Unreleased
+## 0.7.0 — 2026-12-31
 
 - **Less repeated work in a build.** Sketch screenshots are taken once, by `/anu:sketch`, not again for every task.
   `/anu:make` checks a screen at every size in light and one size in dark; QA still covers every size in
