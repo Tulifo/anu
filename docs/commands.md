@@ -223,7 +223,8 @@ the fix; the last two it will go on without if you say so.
 
 Runs in any session, without the tech lead or agent teams. That one session runs `/anu:study`,
 `/anu:plan` (one slice), `/anu:make` and `/anu:submit` in turn, carrying on from the task's stage.
-QA and security still check the work as read-only subagents. It checks the browser tool and dev
+Read-only reviewers still check the work: QA and security, or security alone when no screen
+changed. It checks the browser tool and dev
 sign-in first, as the team build does.
 
 **Stops** none between the start and the PR. See [The build team](team.md) for how the team works.
@@ -310,12 +311,13 @@ Check, push and open the PR. The last step of both the team and the solo path.
    `/anu:build`, the team's QA and security reports are used. Alone, it starts the local stack and runs two
    read-only agents at the same time: `anu:qa-engineer` walks every acceptance line in the
    running app, and `anu:security-engineer` reviews the diff and probes the running
-   app. Every QA fail and security blocker is fixed, and anything changed after a report is
-   re-checked. A "should fix" finding may land, listed under `## Follow-ups`.
+   app. When no screen changed, `anu:security-engineer` does both jobs alone. Every failed line and
+   security blocker is fixed, and anything changed after a report is re-checked. A "should fix" finding may land, listed under `## Follow-ups`.
 3. Commit the task's files by name, under your git identity.
 4. `git fetch origin`, `git rebase origin/<base>`, checks again if new commits came in, push.
-5. Open the PR with `--body-file`: What, Task, Acceptance (checked by QA), Security, Checks,
-   Decisions taken, Follow-ups, Related PRs, anu feedback. One PR per repo, linked to each
+5. Open the PR with `--body-file`: What, Task, Acceptance, Security, Checks,
+   Decisions taken, Follow-ups, Related PRs, anu feedback. It says what was tried and seen, never
+   that something cannot happen. One PR per repo, linked to each
    other; each repo's steps run in its own worktree with its own checks.
 6. Ask one question — was anything about anu friction, confusing, or worth changing — and put the
    answer in each PR. If it asks for a change to anu, say where to open an issue.

@@ -152,8 +152,8 @@ between steps, run the four steps yourself instead:
 ```
 
 Each step carries on into the one before it if needed: `/anu:make` on a task that was only
-studied runs the plan first. `/anu:submit` still runs the read-only QA and security agents before
-it opens the PR, so the code is never signed off by whoever wrote it.
+studied runs the plan first. `/anu:submit` still runs the read-only reviewers before it opens the
+PR (QA and security, or security alone when no screen changed), so the code is never signed off by whoever wrote it.
 
 ## 6. Every day after that
 

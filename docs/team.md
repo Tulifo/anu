@@ -20,7 +20,8 @@ QA and security are read-only in two ways. `Edit`, `Write` and `NotebookEdit` ar
 their definitions. And a hook that ships with anu (`hooks/read_only.py`) refuses their shell
 commands that write a file (`>`, `sed -i`, `rm`, `mv`, `cp`) or change git state (`commit`,
 `push`, `checkout`, `stash`). The hook matches patterns; it is not a sandbox, so a write hidden
-inside `python -c` or `bash -c` still passes, and their instructions forbid that too.
+inside `python -c`, `bash -c` or a Python or Node script still passes, and their instructions forbid
+that too.
 
 ## Turning it on
 
@@ -123,6 +124,9 @@ On every task, in the diff and the code it calls into:
 - **Data exposure** — responses, logs, errors and URLs carry only what the caller needs.
 - **Input and output** — validated at the edge; no queries, shell commands or paths built from raw
   input; stored data escaped when rendered; redirect targets checked.
+- **Keys and names that must stay apart** — two different keys, emails or ids never become one, and
+  one sent twice never becomes two: checked with letters outside ASCII, blanks and the length limit.
+- **Growth** — no new query scans a whole table that keeps growing, above all in a loop or a lock.
 - **Codes and tokens** — random, hashed, compared in constant time, rate-limited, expiring,
   single-use.
 - **Dev-only paths** — dev sign-in, fake mail, seeds and debug endpoints open only outside
@@ -141,10 +145,13 @@ was checked.
 ## The reviewers on the solo path
 
 When you build alone (`/anu:build <ID> --solo`, or `/anu:make`), `/anu:submit` runs `anu:qa-engineer` and
-`anu:security-engineer` as plain read-only subagents, at the same time. They get the same brief a
+`anu:security-engineer` as plain read-only subagents, at the same time. When the diff changes no
+screen, `anu:security-engineer` runs alone and also checks every acceptance line against the running
+app: there is no page for QA to look at, and one reviewer costs less. The team build always has both.
+Reviewers get the same brief a
 teammate would and put everything in their final report instead of messaging a dev. Fails and
-blockers are fixed, and anything changed after a report goes back to the same agent for a re-check
-before the PR opens.
+blockers are fixed, and anything changed after a report goes back to the same agent, which re-checks
+that change and what it touches before the PR opens.
 
 ## The rules the lead keeps
 

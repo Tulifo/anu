@@ -12,7 +12,7 @@ import sys
 READ_ONLY = {"qa-engineer", "security-engineer"}
 
 # shortcut: pattern match, not a shell parser. A write hidden in `python -c`, `node -e` or
-# `bash -c "..."` passes. Upgrade to an OS sandbox if a reviewer must be held, not just stopped.
+# `bash -c "..."`, or in a script piped into python or node, passes. Upgrade to an OS sandbox if a reviewer must be held, not just stopped.
 START = r"(?:^|[;&|({`]|\$\(|\bxargs\b|-exec\b)\s*(?:sudo\s+)?"
 GIT = START + r"git\b(?:\s+(?:-[cC]\s+\S+|--?[\w-]+(?:=\S+)?))*\s+"
 RULES = [
@@ -24,10 +24,28 @@ RULES = [
 ]
 QUOTED = r"'[^']*'|\"(?:\\.|[^\"\\])*\""
 REDIRECT = r"(?<![-=])>>?\s*(?!&|>|/dev/(?:null|stderr|stdout)\b)\S"
+# A quoted heredoc fed straight to python or node is that language, not shell: `>` compares there and
+# `ln` is a name. Unquoted ones still run $(...), and one fed to a shell is shell, so both stay in.
+SCRIPT = re.compile(START + r"(?:\w+=\S*\s+)*(?:timeout\s+\S+\s+)?(?:python3?|node)\b[^\n;|&<>()`]*"
+                    r"<<(-?)\s*(['\"])(\w+)\2[^\n]*\n", re.M)
+
+
+def without_scripts(command):
+    """The command with the body of every python or node heredoc cut out."""
+    kept, at = "", 0
+    while match := SCRIPT.search(command, at):
+        kept += command[at:match.end()]
+        tabs = r"\t*" if match[1] else ""
+        end = re.compile(rf"^{tabs}{match[3]}$", re.M).search(command, match.end())
+        if not end:
+            return kept + command[match.end():]
+        at = end.start()
+    return kept + command[at:]
 
 
 def refusal(command):
     """Why the command is refused, or None."""
+    command = without_scripts(command)
     for pattern, why in RULES:
         if re.search(pattern, command, re.M):
             return why

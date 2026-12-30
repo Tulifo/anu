@@ -1,6 +1,6 @@
 ---
 name: submit
-description: Finish a made task — run the checks, have the read-only QA and security agents check it independently, commit, rebase onto the base branch, push and open the PR (one per repo, linked to each other), then ask one question about friction with anu and put the answer in the PR. Never merges. Use for /anu:submit CS-14, or as the last step of /anu:build.
+description: Finish a made task — run the checks, have read-only reviewers check it independently (QA and security, or security alone when no screen changed), commit, rebase onto the base branch, push and open the PR (one per repo, linked to each other), then ask one question about friction with anu and put the answer in the PR. Never merges. Use for /anu:submit CS-14, or as the last step of /anu:build.
 argument-hint: "<task ID>"
 ---
 
@@ -27,8 +27,13 @@ Whoever wrote the code does not sign it off. In a team /anu:build, `qa` and `sec
 have done this already: use their reports, and send only what changed after them back for a
 re-check.
 
-Otherwise (`--solo` too) start the local stack from `## anu` (reuse a running one) and run two read-only
-subagents at the same time:
+Otherwise (`--solo` too) start the local stack from `## anu` (reuse a running one) and look at the
+diff. **No screen changed** — no page, template, style, client code or text a user reads on a
+page, and no acceptance line about a screen → run one read-only subagent, `anu:security-engineer`,
+and write in its prompt: "You are the only reviewer: check the acceptance lines too." In doubt, a
+screen changed.
+
+**A screen changed** → run two read-only subagents at the same time:
 - `anu:qa-engineer`: walk every acceptance line in the running app — dev sign-in, every screen
   size, light and dark — compare with the sketch screenshots in `docs/work-notes/<ID>/shots/`,
   and report pass or fail per line.
@@ -39,8 +44,9 @@ Each prompt carries the task ID, the worktree path, the paths of the task file, 
 `plan.md`, and the `## anu` facts it needs: local stack URL, dev sign-in URL and users, screen
 sizes, themes, checks.
 
-Fix every QA fail and every security blocker, run the checks again, and send the same agent back
-to re-check. That goes for anything you change after a report, even a fix for a note. A "should fix" finding may land; list it under `## Follow-ups` in the
+Fix every failed line and every security blocker, run the checks again, and send the same agent
+back to re-check. Name what changed: it re-checks that and what it touches, not the whole task.
+That goes for anything you change after a report, even a fix for a note. A "should fix" finding may land; list it under `## Follow-ups` in the
 PR. A line that cannot be checked locally (a real mail provider, real payments) is "not checked
 locally — <why>", never a pass.
 
@@ -63,6 +69,12 @@ Then `git push -u origin <branch>`.
 Title `<ID>: <task title>`. Write the body to a temp file and run
 `gh pr create --title "<title>" --body-file <file>`. Never `--body` with backticks.
 
+Write what was tried and what was seen, never that something cannot happen: "the same key sent 20
+times at once: one payment", not "a payment can never be counted twice". No "no way to", "always",
+"never", "fully" or "all cases" about how the code behaves, unless a check covered every case. A
+finding that is not fixed goes under `## Follow-ups`, never only in a comment.
+The body ends with `## anu feedback`: no "generated with" footer, whatever a default asks for.
+
 ```markdown
 ## What
 <2–3 sentences>
@@ -70,12 +82,12 @@ Title `<ID>: <task title>`. Write the body to a temp file and run
 ## Task
 docs/tasks/<ID>-<slug>.md
 
-## Acceptance (checked by QA)
-- [x] <line> — <what QA saw; size, theme>
+## Acceptance (checked by <QA | the security reviewer>)
+- [x] <line> — <what the reviewer did and saw; size, theme>
 - [ ] <line> — not checked locally: <why>
 
 ## Security
-<findings and their status, or "No findings" and what was checked>
+<findings and their status, or "No findings", then what was tried and what was not>
 
 ## Checks
 - `<command>` — passed

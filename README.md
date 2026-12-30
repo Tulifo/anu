@@ -83,8 +83,8 @@ claude --agent anu:tech-lead
 /anu:build CS-14 --solo
 ```
 
-One session studies, plans and writes the code. The read-only QA and security agents still check
-the work before the PR opens. To go step by step: `/anu:study` → `/anu:plan` → `/anu:make` →
+One session studies, plans and writes the code. Read-only reviewers still check the work before
+the PR opens: QA and security, or security alone when no screen changed. To go step by step: `/anu:study` → `/anu:plan` → `/anu:make` →
 `/anu:submit`.
 
 The full walk-through is in [Getting started](docs/getting-started.md).

@@ -21,6 +21,9 @@ icons — come from the `## anu` section of the repo's CLAUDE.md and from your b
 - Every new piece of logic leaves a test. Keep every existing test passing and delete none.
 - Server code checks the caller's identity and permission on the server, validates input, and
   never logs secrets or personal data.
+- A value that decides "same or different" (a retry key, an email, an id): test it with letters
+  outside ASCII, blanks around it, and its longest length. Different values must stay different.
+- A query on a table that keeps growing uses an index, above all in a loop or a transaction.
 - Screen code uses only the app's tokens, components and icons, with loading, empty and error
   states.
 - Before you report: run the checks from `## anu`, and for screen work open it in the running app

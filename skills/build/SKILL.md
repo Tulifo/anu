@@ -21,11 +21,11 @@ other, without stopping between them:
 - `null`, or no notes yet → /anu:study
 - `studied` → /anu:plan, with one slice: yours
 - `planned` → /anu:make
-- `made` → /anu:submit, which runs the read-only QA and security agents before the PR
+- `made` → /anu:submit, which runs the read-only reviewers before the PR
 - `submitted` or `merged` → hand over to /anu:resume
 
 Never spawn a dev. Decide what the plan leaves open and list it under `## Decisions taken`. Stop
-the local stack if you started it, then report the PR links, what QA verified, security findings
+the local stack if you started it, then report the PR links, what the reviewers verified, security findings
 and their status, decisions taken, and what was left out and why.
 
 ## Before you start — the team build
