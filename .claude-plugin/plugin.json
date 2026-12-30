@@ -1,6 +1,6 @@
 {
   "name": "anu",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Idea to merged code for any app: brief, sketches and tasks, then an agent team that builds, checks and submits each task.",
   "author": { "name": "Arun Kumar" },
   "license": "MIT",
