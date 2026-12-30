@@ -2,6 +2,15 @@
 
 The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<version>`.
 
+## Unreleased
+
+- **Asks before it assumes.** `/anu:brief` looks for gaps people would notice — names of steps, required
+  fields, where each thing is listed, added and deleted, who may do what — and asks about all of them in
+  one message with the approach, each with a suggested answer. Before, it could decide them by itself.
+- **Fewer sketch stops.** You OK the main screen first, then all the others together, not one by one. In an app with
+  no styles yet, the starting styles are OKed with the main screen.
+- **Fewer, fuller tasks.** `/anu:tasks` merges work of under a day into the task on the same screen or data.
+
 ## 0.5.0 — 2026-12-30
 
 - **Keys that must stay apart.** The security agent now checks that two different keys, emails or

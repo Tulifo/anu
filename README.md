@@ -59,8 +59,8 @@ The build team needs agent teams turned on (a normal build with `--solo` does no
 
 It reads the repo, asks only what it cannot find, writes the `## anu` section, and opens a PR.
 
-**Design a feature** — idea → brief → sketches → tasks, stopping for your OK on the approach, the
-brief, each sketch and the task list, then one PR:
+**Design a feature** — idea → brief → sketches → tasks, stopping for your answers and
+OK on the approach, the brief, the sketches and the task list, then one PR:
 
 ```
 /anu:idea "members can invite others by email"
