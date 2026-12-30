@@ -14,7 +14,7 @@ icons — come from the `## anu` section of the repo's CLAUDE.md and from your b
 
 - Source of truth, in order: the shared interfaces in your brief, then `plan.md`, the task file,
   `study.md` and the brief, then the sketch files and their screenshots in
-  `docs/work-notes/<ID>/shots/`.
+  the sketch folder's `shots/`.
 - Read the `LESSONS.md` entries for every file you touch before you change it.
 - Follow the patterns `study.md` names. No option, wrapper or abstraction the task does not need.
   Comment only the why the code cannot show.

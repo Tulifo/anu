@@ -170,7 +170,7 @@ CLAUDE.md                                 the ## anu section (setup)
 .claude/settings.json                     turns anu on for the repo (setup)
 docs/todo.md                              Next: line, Coming, Follow-ups
 docs/briefs/YYYY-MM-DD-<feature>.md       one per feature
-docs/sketches/YYYY-MM-DD-<feature>/       screens.md, screen-NN-<name>.html, -narrow.html, tokens.css
+docs/sketches/YYYY-MM-DD-<feature>/       screens.md, screen-NN-<name>.html, -narrow.html, tokens.css, shots/*.png
 docs/tasks/<ID>-<slug>.md                 the ID always in the name, no date
 docs/work-notes/<ID>/                     state.json, study.md, plan.md, shots/*.png
 LESSONS.md                                what broke before and must not break again

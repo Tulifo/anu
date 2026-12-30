@@ -2,6 +2,17 @@
 
 The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<version>`.
 
+## Unreleased
+
+- **Less repeated work in a build.** Sketch screenshots are taken once, by `/anu:sketch`, not again for every task.
+  `/anu:make` checks a screen at every size in light and one size in dark; QA still covers every size in
+  both themes. Browser checks run as scripts where the browser tool allows it. `/anu:submit` waits for both reports,
+  fixes everything in one go, and does its git and PR steps in fewer calls.
+- **Reviewers check two more things.** QA opens each sketch screenshot next to the built page, and a missing
+  column or section is a defect. Security tries the buttons and forms of a page left open while records changed.
+- **No AI trailer on any commit.** The brief, sketch, study and plan steps now say it too; before, only the
+  later commits followed it.
+
 ## 0.6.0 — 2026-12-30
 
 - **Asks before it assumes.** `/anu:brief` looks for gaps people would notice — names of steps, required

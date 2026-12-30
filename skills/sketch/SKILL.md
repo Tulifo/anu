@@ -88,7 +88,10 @@ Write `docs/sketches/YYYY-MM-DD-<feature>/screens.md`: for each screen its route
 gets there, tasks most frequent first, layout, components, states, interactions and narrow
 layout. Link each sketch file from the brief's Screens section.
 
-`git add` the sketch folder and the brief, commit "Sketches: <feature>". Stop the server after
+After the last OK, save one screenshot of each sketch at every size, light, as
+`shots/<sketch file name>-<size>.png` in the sketch folder: every build compares against them.
+
+`git add` the sketch folder and the brief, commit "Sketches: <feature>" (user's own git identity, no AI co-author trailer). Stop the server after
 the last OK.
 
 ## Rules

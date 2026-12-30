@@ -21,7 +21,7 @@ The normal start is `stage: "planned"`. Stage `studied` → run /anu:plan first,
 Stage `made` or later → say so and ask: rework, or go on to /anu:submit.
 
 Read the task, `study.md`, `plan.md`, the `LESSONS.md` entries `study.md` lists, and the sketch
-screenshots in `docs/work-notes/<ID>/shots/`.
+screenshots in the sketch folder's `shots/`. Skip what this session has already read.
 
 ## 1. Build, in plan order, without stopping
 
@@ -50,10 +50,16 @@ Run every command in `## anu` `Checks:`. Fix failures; never skip or weaken a te
 
 Start the local stack from `## anu` unless it is already running; never start a second copy and
 never stop one another session started. Sign in with the dev sign-in URL — never type a
-password. For each screen the task changes, at every size in `## anu`, light and dark:
-- compare with the sketch screenshots: layout, sizes, spacing, icons, copy;
+password. For each screen the task changes, at every size in `## anu` in light, and at one size in dark
+(the reviewer in /anu:submit covers the rest):
+- open the sketch screenshot of the same screen and size next to yours, and compare: layout,
+  columns, sizes, spacing, icons, copy. A layout the sketch shows and the page lacks is built now;
 - check loading, empty and error states, Esc and focus return on dialogs, keyboard reach;
 - save screenshots as `docs/work-notes/<ID>/shots/built-<screen>-<size>-<theme>.png`.
+
+Use few browser calls. Load only the browser tools you will use. Where the browser tool can run a
+script, one script signs in, goes through the screens, sizes and themes, saves the screenshots and
+reports anything wider than the page. Then look at the screenshots.
 
 Fix what differs. A difference you keep on purpose goes under `## Decisions taken`.
 

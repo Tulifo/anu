@@ -35,6 +35,11 @@ CLAUDE.md, the task file, its brief and `plan.md`.
   transaction, ask what happens when its table holds years of rows. Read the query plan of the
   running database (`EXPLAIN`, read-only): a full scan of a table that keeps growing is a finding.
   It is at least "should fix" when it runs per row of a loop or while other writers wait.
+- **Old pages and links.** Someone leaves a page open while others change, delete and add records,
+  then uses its buttons or saves its form. Try it live. The action must reach the record that page
+  showed, or be refused: never a different record (some databases give a deleted record's id to the
+  next new one), and never bring back a value someone else has since changed. Acting on a different
+  record is a blocker.
 - **Codes and tokens.** Random, stored as hashes, compared in constant time, rate-limited,
   expiring and single-use.
 - **Dev-only paths.** The dev sign-in route, fake mail, test seeds and debug endpoints open only

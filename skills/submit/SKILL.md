@@ -33,9 +33,10 @@ page, and no acceptance line about a screen → run one read-only subagent, `anu
 and write in its prompt: "You are the only reviewer: check the acceptance lines too." In doubt, a
 screen changed.
 
-**A screen changed** → run two read-only subagents at the same time:
+**A screen changed** → run two read-only subagents at the same time, started in one message and in
+the foreground if you can choose:
 - `anu:qa-engineer`: walk every acceptance line in the running app — dev sign-in, every screen
-  size, light and dark — compare with the sketch screenshots in `docs/work-notes/<ID>/shots/`,
+  size, light and dark — compare with the sketch screenshots in the sketch folder's `shots/`,
   and report pass or fail per line.
 - `anu:security-engineer`: review the task's diff in the worktree and probe the running stack.
   Never tell it to start its own copy or to write files: anu's hook refuses writes.
@@ -44,13 +45,17 @@ Each prompt carries the task ID, the worktree path, the paths of the task file, 
 `plan.md`, and the `## anu` facts it needs: local stack URL, dev sign-in URL and users, screen
 sizes, themes, checks.
 
-Fix every failed line and every security blocker, run the checks again, and send the same agent
-back to re-check. Name what changed: it re-checks that and what it touches, not the whole task.
+Never sleep or poll for a report: it comes to you. Wait for both reports, then fix every failed
+line and every security blocker in one go, run the checks once, and send each agent whose findings
+you fixed back to re-check, once. Name what changed: it re-checks that and what it touches, not the whole task.
 That goes for anything you change after a report, even a fix for a note. A "should fix" finding may land; list it under `## Follow-ups` in the
 PR. A line that cannot be checked locally (a real mail provider, real payments) is "not checked
 locally — <why>", never a pass.
 
 ## 3. Commit
+
+Steps 3 to 5 and 7 are routine: chain their commands with `&&` into as few calls as you can (commit,
+rebase, checks and push in one; the PR, state.json and its commit in another).
 
 `git status --short`, then `git add` the task's files by name — code, tests,
 `docs/work-notes/<ID>/` — never `git add -A`, never a path that does not exist. Messages:

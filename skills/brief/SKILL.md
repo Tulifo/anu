@@ -102,4 +102,4 @@ Show the brief. Apply changes until the user says OK, then set `Status: agreed`.
 ## 6. Save
 
 Save `docs/briefs/YYYY-MM-DD-<feature>.md` (today's date). `git add` that file only and commit
-"Brief: <feature>". Say the path. Next: /anu:sketch (inside /anu:idea it runs on its own).
+"Brief: <feature>" (user's own git identity, no AI co-author trailer). Say the path. Next: /anu:sketch (inside /anu:idea it runs on its own).

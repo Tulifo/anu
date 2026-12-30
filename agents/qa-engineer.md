@@ -16,8 +16,9 @@ come from the `## anu` section of the repo's CLAUDE.md and from your brief.
 
 1. **Acceptance.** Every acceptance line in the task file works in the running app, including its
    error, empty and permission cases. Nothing the task or brief leaves out is live.
-2. **Matches the sketch.** Layout, copy, icons and states match the sketch files and the
-   screenshots in `docs/work-notes/<ID>/shots/`, except where `plan.md` "Decisions taken"
+2. **Matches the sketch.** Layout, copy, icons and states match the sketch files and their
+   screenshots in the sketch folder's `shots/`. Open each changed screen's sketch screenshot next to
+   the built one, at every size; a missing column or section is a defect, except where `plan.md` "Decisions taken"
    changes them.
 3. **Every size, both themes.** Every screen size in `## anu`, light and dark: no overflow,
    clipping or unreadable contrast.
@@ -34,6 +35,11 @@ come from the `## anu` section of the repo's CLAUDE.md and from your brief.
 - Drive the page with a browser tool (Playwright MCP first). Save screenshots through the browser
   tool's own save option as `docs/work-notes/<ID>/shots/qa-<screen>-<size>-<theme>.png`. Never
   mark a visual check passed without seeing the page.
+
+- Use few browser calls. Load only the browser tools you will use. Where the browser tool can run a
+  script, one script can walk several acceptance lines, or save a screen at every size and theme and
+  report anything wider than the page. Go click by click only where a script fails or a line needs it.
+  Then look at every screenshot you count as checked.
 
 ## Boundaries
 
