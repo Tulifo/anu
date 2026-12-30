@@ -15,6 +15,8 @@ The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<ver
 - **Shorter re-checks.** A re-check covers the fix and what it touches, not the whole task again.
 - **PR text says what was tried.** Reviewers and the PR report what was done and seen, never that
   something cannot happen.
+- **Fewer false refusals.** The read-only hook no longer reads a Python or Node script as shell, so
+  `x > 1` or a variable named `ln` in a reviewer's probe is not refused.
 - The PR text carries no "generated with" footer, as commits already did not.
 
 ## 0.4.0 — 2026-12-29

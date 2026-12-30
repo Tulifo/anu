@@ -24,6 +24,13 @@ REFUSED = [
     "git branch scratch",
     "git worktree add ../x",
     "npm test\ngit add .",
+    "bash <<'E'\nrm -rf build\nE",
+    "python3 - <<'E' > out.txt\nprint(1)\nE",
+    "python3 - <<'E'\nprint(1)\nE\nrm -rf build",
+    "python3 - <<'E'\nprint(1)\nE\nbash <<'F'\ngit push\nF",
+    "python3 - <<E\nprint('$(git push)')\nE",
+    "echo python3 && cat <<'E' > a.py\nprint(1)\nE",
+    "python3 -c 1; bash <<'E'\nrm a\nE",
 ]
 ALLOWED = [
     "git status --porcelain",
@@ -39,6 +46,9 @@ ALLOWED = [
     "grep -rn 'rm -rf' scripts",
     "sed -n 1,20p src/app.ts",
     "ls -la && cat package.json",
+    "python3 - <<'E'\nln=1;ln = 2\nif ln > 1: print('a>b')\nE",
+    "cd app && X=1 timeout 60 python3 -u - <<'E' | tail -3\nt=1;mv=[1]\nprint(t>0)\nE\ngit status",
+    "node - <<\"E\"\nif (a > 1) { rm (a) }\nE",
     "C=$(curl -si 'http://localhost:3000/dev/login?as=admin' | sed -n 's/^[Ss]et-[Cc]ookie: \\([^;]*\\).*/\\1/p'); "
     "curl -s -o /dev/null -w '%{http_code}' -b \"$C\" -d role=owner http://localhost:3000/invites",
 ]

@@ -20,7 +20,8 @@ QA and security are read-only in two ways. `Edit`, `Write` and `NotebookEdit` ar
 their definitions. And a hook that ships with anu (`hooks/read_only.py`) refuses their shell
 commands that write a file (`>`, `sed -i`, `rm`, `mv`, `cp`) or change git state (`commit`,
 `push`, `checkout`, `stash`). The hook matches patterns; it is not a sandbox, so a write hidden
-inside `python -c` or `bash -c` still passes, and their instructions forbid that too.
+inside `python -c`, `bash -c` or a Python or Node script still passes, and their instructions forbid
+that too.
 
 ## Turning it on
 
