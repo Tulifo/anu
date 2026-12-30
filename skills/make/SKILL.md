@@ -30,6 +30,9 @@ screenshots in `docs/work-notes/<ID>/shots/`.
   test. Keep every existing test passing; delete none.
 - Server: check who is calling and what they may do on the server, never trusting the client.
   Validate input at the edge. No secrets in client code or commits.
+- A value that decides "same or different" (a retry key, an email, an id): test it with letters
+  outside ASCII, blanks around it, and its longest length. Different values must stay different.
+- A query on a table that keeps growing uses an index, above all in a loop or a transaction.
 - Screen: only the app's tokens and components and the icons from `## anu`, with real loading,
   empty and error states.
 - A gap the plan does not cover: decide without stopping — the brief's default, else the smallest

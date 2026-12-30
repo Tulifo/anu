@@ -123,6 +123,9 @@ On every task, in the diff and the code it calls into:
 - **Data exposure** — responses, logs, errors and URLs carry only what the caller needs.
 - **Input and output** — validated at the edge; no queries, shell commands or paths built from raw
   input; stored data escaped when rendered; redirect targets checked.
+- **Keys and names that must stay apart** — two different keys, emails or ids never become one, and
+  one sent twice never becomes two: checked with letters outside ASCII, blanks and the length limit.
+- **Growth** — no new query scans a whole table that keeps growing, above all in a loop or a lock.
 - **Codes and tokens** — random, hashed, compared in constant time, rate-limited, expiring,
   single-use.
 - **Dev-only paths** — dev sign-in, fake mail, seeds and debug endpoints open only outside

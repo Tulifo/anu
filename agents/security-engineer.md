@@ -25,6 +25,16 @@ CLAUDE.md, the task file, its brief and `plan.md`.
   shell commands and file paths are never built from raw input. Everything rendered from stored
   data is escaped; no raw HTML from user data. Redirect targets are checked. Uploaded file names
   and types are not trusted.
+- **Keys and names that must stay apart.** For every value that decides "same or different" (a
+  retry key, an email, a file name, an external id), follow it from the raw request to the stored
+  comparison: decoding, trimming, case folding, cutting to length. Two different values must never
+  become one, and one value sent twice must never become two. Limits count characters, not bytes,
+  unless the task says bytes. Run the real function, or call the app, with letters outside ASCII
+  at the start, middle and end, with blanks around the value, and at the limit and one past it.
+- **Growth.** For every query the task adds, or now runs more often or inside a lock or
+  transaction, ask what happens when its table holds years of rows. Read the query plan of the
+  running database (`EXPLAIN`, read-only): a full scan of a table that keeps growing is a finding.
+  It is at least "should fix" when it runs per row of a loop or while other writers wait.
 - **Codes and tokens.** Random, stored as hashes, compared in constant time, rate-limited,
   expiring and single-use.
 - **Dev-only paths.** The dev sign-in route, fake mail, test seeds and debug endpoints open only

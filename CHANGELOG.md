@@ -2,6 +2,14 @@
 
 The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<version>`.
 
+## 0.5.0 — 2026-12-30
+
+- **Keys that must stay apart.** The security agent now checks that two different keys, emails or
+  ids are never treated as one, with letters outside ASCII, blanks and values at the length limit.
+- **Growth.** The security agent now reads the query plan of new queries and reports a full scan
+  of a table that keeps growing.
+- Builders follow the same two rules, in `/anu:make` and in the team build.
+
 ## 0.4.0 — 2026-12-29
 
 - **Normal build.** `/anu:build <ID> --solo` takes a task to a PR in one normal session, with no
