@@ -2,7 +2,7 @@
 
 The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<version>`.
 
-## Unreleased
+## 0.6.0 — 2026-12-30
 
 - **Asks before it assumes.** `/anu:brief` looks for gaps people would notice — names of steps, required
   fields, where each thing is listed, added and deleted, who may do what — and asks about all of them in
