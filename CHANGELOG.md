@@ -9,6 +9,13 @@ The version lives in `.claude-plugin/plugin.json`. Each release is tagged `v<ver
 - **Growth.** The security agent now reads the query plan of new queries and reports a full scan
   of a table that keeps growing.
 - Builders follow the same two rules, in `/anu:make` and in the team build.
+- **One reviewer when no screen changed.** Building alone, `/anu:submit` runs only the security agent
+  for a change with no screen, and it checks the acceptance lines too. A change with a screen, and
+  every team build, still gets both QA and security.
+- **Shorter re-checks.** A re-check covers the fix and what it touches, not the whole task again.
+- **PR text says what was tried.** Reviewers and the PR report what was done and seen, never that
+  something cannot happen.
+- The PR text carries no "generated with" footer, as commits already did not.
 
 ## 0.4.0 — 2026-12-29
 

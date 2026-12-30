@@ -144,10 +144,13 @@ was checked.
 ## The reviewers on the solo path
 
 When you build alone (`/anu:build <ID> --solo`, or `/anu:make`), `/anu:submit` runs `anu:qa-engineer` and
-`anu:security-engineer` as plain read-only subagents, at the same time. They get the same brief a
+`anu:security-engineer` as plain read-only subagents, at the same time. When the diff changes no
+screen, `anu:security-engineer` runs alone and also checks every acceptance line against the running
+app: there is no page for QA to look at, and one reviewer costs less. The team build always has both.
+Reviewers get the same brief a
 teammate would and put everything in their final report instead of messaging a dev. Fails and
-blockers are fixed, and anything changed after a report goes back to the same agent for a re-check
-before the PR opens.
+blockers are fixed, and anything changed after a report goes back to the same agent, which re-checks
+that change and what it touches before the PR opens.
 
 ## The rules the lead keeps
 

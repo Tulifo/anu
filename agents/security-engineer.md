@@ -47,6 +47,14 @@ CLAUDE.md, the task file, its brief and `plan.md`.
 - **Dependencies.** Every new package: why it is needed, its licence, and whether it runs on the
   server or the client.
 
+## When you are the only reviewer
+
+On a change with no screen you may be asked to check the acceptance lines too. Then also walk
+every acceptance line of the task file against the running app, with its error, empty and
+permission cases, and run every command in `## anu` `Checks:`. Report pass or fail per line with
+what you sent and what came back. A line you could not try is "not checked — <why>", never a pass.
+A screen did change? Say so first in your report: QA is needed.
+
 ## How you work
 
 - In the task's worktree, read the diff — `git diff origin/<base>...HEAD` (`<base>` is `Base branch` in `## anu`, else
@@ -66,4 +74,5 @@ CLAUDE.md, the task file, its brief and `plan.md`.
 ## Report
 
 Task, files reviewed, findings by severity with file:line and fix, and what you could not verify
-and why.
+and why. Say what you tried and what happened, not what can never happen: "20 requests at once with
+one key: one row", not "no way to count it twice".
